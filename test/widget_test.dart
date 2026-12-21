@@ -1,30 +1,23 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:skycast/main.dart';
+import 'package:skycast/data/weather_model.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('only noon readings are included in the forecast', () {
+    final current = <String, dynamic>{
+      'name': 'Rawalpindi',
+      'main': {'temp': 21, 'humidity': 45},
+      'wind': {'speed': 3},
+      'weather': [{'description': 'clear sky', 'icon': '01d'}],
+    };
+    final weather = WeatherModel.fromJson(current, {
+      'list': [
+        for (final hour in ['09', '12', '15'])
+          {...current, 'dt_txt': '2026-03-01 $hour:00:00'},
+      ],
+    });
+    expect(weather.forecast, hasLength(1));
+    expect(weather.forecast.single.date, DateTime(2026, 3, 1, 12));
+    expect(weather.forecast.single.temp, 21.0);
+    expect(weather.cityName, 'Rawalpindi');
   });
 }
