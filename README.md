@@ -1,17 +1,36 @@
-# skycast
+# SkyCast
 
-A new Flutter project.
+**Weather forecast** &nbsp; / &nbsp; Flutter · Riverpod · HTTP · Lottie
 
-## Getting Started
+Search for a city, view current conditions and compare upcoming forecasts with animated weather visuals.
 
-This project is a starting point for a Flutter application.
+## Code walkthrough
 
-A few resources to get you started if this is your first Flutter project:
+**How does a multi-hour forecast become a short list?**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. [Fetch conditions and forecasts](lib/data/weather_service.dart)
+2. [Filter entries by the 12:00:00 timestamp](lib/data/weather_model.dart)
+3. [Display forecast cards](lib/presentation/home_screen.dart)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run locally
+
+Use a Flutter SDK with Dart 3.11 or a compatible later 3.x release. Connect an Android device or start an emulator. Live requests require internet access and an OpenWeather API key. Use your own local configuration for `ApiConstants.apiKey` in `lib/data/api_constants.dart`. Keep credentials out of commits. The model test runs without a key.
+
+```sh
+git clone https://github.com/RehanAhmadDev/skycast.git
+cd skycast
+flutter pub get
+flutter run
+```
+
+## Verification
+
+The forecast test supplies morning, noon and afternoon readings. Only the noon reading should remain. The filter uses the API timestamp directly, without converting to the city’s local time.
+
+[Read the test cases](test/widget_test.dart)
+
+```sh
+flutter test test/widget_test.dart
+```
+
+[More projects by Rehan Ahmad](https://github.com/RehanAhmadDev)
