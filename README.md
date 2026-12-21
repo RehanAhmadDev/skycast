@@ -1,5 +1,7 @@
 # SkyCast
 
+[![Flutter tests](https://github.com/RehanAhmadDev/skycast/actions/workflows/flutter-tests.yml/badge.svg)](https://github.com/RehanAhmadDev/skycast/actions/workflows/flutter-tests.yml)
+
 **Weather forecast** &nbsp; / &nbsp; Flutter · Riverpod · HTTP · Lottie
 
 Search for a city, view current conditions and compare upcoming forecasts with animated weather visuals.
