@@ -4,6 +4,10 @@
 
 Search for a city, view current conditions and compare upcoming forecasts with animated weather visuals.
 
+<img src="./docs/workflow.svg" width="640" alt="Selecting the noon forecast from three readings">
+
+*Illustrated workflow with sample data.*
+
 ## Code walkthrough
 
 **How does a multi-hour forecast become a short list?**
