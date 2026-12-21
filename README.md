@@ -20,13 +20,13 @@ Search for a city, view current conditions and compare upcoming forecasts with a
 
 ## Run locally
 
-Use a Flutter SDK with Dart 3.11 or a compatible later 3.x release. Connect an Android device or start an emulator. Live requests require internet access and an OpenWeather API key. Use your own local configuration for `ApiConstants.apiKey` in `lib/data/api_constants.dart`. Keep credentials out of commits. The model test runs without a key.
+Use a Flutter SDK with Dart 3.11 or a compatible later 3.x release. Connect an Android device or start an emulator. Live requests require internet access and an OpenWeather API key. Create a local JSON file **outside the repository** with one field, `{"OPENWEATHER_API_KEY":"YOUR_LOCAL_KEY"}`. Use its path below. Build-time values can be extracted from a distributed app. For production, route requests through a backend. The model test runs without a key.
 
 ```sh
 git clone https://github.com/RehanAhmadDev/skycast.git
 cd skycast
 flutter pub get
-flutter run
+flutter run --dart-define-from-file=../skycast.local.json
 ```
 
 ## Verification
